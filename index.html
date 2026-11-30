@@ -7,4 +7,75 @@ header{padding:14px;background:#e50914;position:sticky;top:0;z-index:10}header h
 .bar input{flex:1;padding:12px;border-radius:10px;border:0;min-width:160px}
 .bar select,.bar button{padding:12px;border-radius:10px;border:0;background:#e50914;color:#fff;font-weight:700}
 .vers{display:flex;gap:8px;padding:0 12px 12px;background:#14141f}
-.vers button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff;font-weight:
+.vers button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff;font-weight:700}
+.vers button.active{background:#ffd166;color:#000}
+.tabs{display:flex;gap:8px;padding:12px}
+.tabs button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff}
+.tabs button.active{background:#e50914}
+.count{padding:0 14px 10px;color:#ffd166;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 12px 40px}
+.card{background:#1c1c2b;border-radius:14px;overflow:hidden;cursor:pointer}
+.poster{height:180px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#e50914,#6a00ff,#00bfff)}
+.card div{padding:10px}.card h3{margin:0;font-size:14px}.card p{margin:4px 0 0;font-size:12px;color:#aaa}
+.play{background:#e50914;color:#fff;border:0;padding:8px 10px;border-radius:999px;width:100%;margin-top:8px;font-weight:700}
+.badge{background:#ffd166;color:#000;font-size:11px;padding:2px 6px;border-radius:999px;font-weight:700}
+#player{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;padding:12px}
+#player .box{max-width:900px;margin:20px auto;background:#111;border-radius:14px;padding:12px}
+#player video,#player iframe{width:100%;height:420px;border-radius:10px;background:#000;border:0}
+#close{float:right;background:#e50914;color:#fff;border:0;padding:10px 14px;border-radius:999px}
+</style></head><body>
+<header><h1>🎬 RSG MOVIES UG</h1><p>1100 Cartoons + Animation • Trailers + Full Public Domain • 4K</p></header>
+<div class="bar"><input id="q" placeholder="Search Tom, Ben 10, Frozen..." oninput="render()">
+<select id="cat" onchange="render()"><option value="All">All</option><option>Kids</option><option>Funny</option><option>Action</option><option>Adventure</option><option>Family</option></select>
+<select id="type" onchange="render()"><option value="All">All Types</option><option>Cartoons</option><option>Animation</option></select></div>
+<div class="vers">
+<button id="v1" class="active" onclick="setVer(1)">VERSION 1: TRAILERS INSIDE</button>
+<button id="v2" onclick="setVer(2)">VERSION 2: FULL EPISODES (Legal)</button>
+<button id="v3" onclick="setVer(3)">VERSION 3: 4K MODE</button>
+</div>
+<div class="tabs">
+<button id="tAll" class="active" onclick="setType('All')">ALL 1100</button>
+<button id="tCart" onclick="setType('Cartoons')">📺 CARTOONS</button>
+<button id="tAnim" onclick="setType('Animation')">🎞️ ANIMATION</button>
+</div>
+<div class="count" id="count"></div><div class="grid" id="grid"></div>
+<div id="player"><div class="box"><button id="close" onclick="closePlayer()">✕ CLOSE</button><h2 id="ptitle"></h2><p id="pdesc" style="color:#aaa"></p>
+<video id="vid" controls playsinline></video>
+<iframe id="yt" allowfullscreen></iframe>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="openYT()" style="flex:1;padding:12px;border-radius:10px;background:#e50914;color:#fff;border:0;font-weight:700">▶ Watch on YouTube in 4K / HD</button></div>
+</div></div>
+<script>
+let VER=1, CUR=null;
+const cartoons=["Tom & Jerry","Ben 10","Scooby-Doo","SpongeBob","Teen Titans Go!","Gumball","Adventure Time","Regular Show","Dexter's Laboratory","Powerpuff Girls","Johnny Bravo","Courage","Ed Edd n Eddy","Samurai Jack","Avatar","Naruto","One Piece","Dragon Ball Z","Pokemon","Doraemon","Oggy","Mr Bean Animated","Peppa Pig","Paw Patrol","Miraculous","Gravity Falls","Phineas and Ferb","Kim Possible","Recess","Hey Arnold!","Rugrats","Looney Tunes","Mickey Mouse","Bluey","PJ Masks","Cocomelon","Chhota Bheem","Motu Patlu","Shinchan","Dora","Bob the Builder","Fireman Sam","Thomas & Friends","Barbie","Sofia the First","Doc McStuffins","Big City Greens","The Owl House","Amphibia","DuckTales","Inspector Gadget","He-Man","Transformers","Ninja Turtles","Batman Animated","Spider-Man Animated","Justice League","Avengers Assemble","Star Wars Rebels","Lego Ninjago","Beyblade","Bakugan","Yu-Gi-Oh!","Digimon","Angry Birds Toons","Talking Tom","Zig & Sharko","Masha and the Bear","Little Krishna","Kick Buttowski","Steven Universe","We Bare Bears","Craig of the Creek"];
+const anims=["Frozen","Moana","Encanto","Coco","Toy Story","Inside Out","Finding Nemo","Up","Soul","Luca","Turning Red","Elemental","Zootopia","Big Hero 6","Wreck-It Ralph","Tangled","Brave","Monsters Inc","Cars","Ratatouille","Wall-E","Shrek","Kung Fu Panda","How to Train Your Dragon","Madagascar","Ice Age","Despicable Me","Minions","Sing","Secret Life of Pets","Lion King","Aladdin","Beauty and the Beast","Little Mermaid","Mulan","Tarzan","Hercules","Pinocchio","Dumbo","Bambi","Cinderella","Snow White","Peter Pan","Jungle Book","Bolt","Lilo & Stitch","Emperor's New Groove","A Bug's Life","Incredibles","Raya","Onward","Lightyear","Migration","Puss in Boots","Bad Guys","Trolls","Croods","Boss Baby","Wild Robot","Spider-Verse","Mitchells vs Machines","Klaus","Sea Beast","Nimona","Mario Bros Movie","Sonic","Lego Movie","Cloudy Meatballs","Hotel Transylvania","Rio","Ferdinand","Happy Feet","Over the Hedge","Shark Tale","Bee Movie","Antz","Chicken Run","Arthur Christmas","Rise of Guardians","Lorax","Grinch","Addams Family","Scoob!","Space Jam","Spirited Away","Totoro","Kiki's Delivery","Princess Mononoke","Howl's Moving Castle","Ponyo","Your Name","Suzume","Demon Slayer Movie","One Piece Film Red"];
+const PD=[
+{t:"Popeye - Full Episode (Public Domain)",url:"https://archive.org/download/popeye_the_sailor_meets_sindbad_the_sailor/Popeye_the_Sailor_Meets_Sindbad_the_Sailor.mp4",emoji:"🥬"},
+{t:"Betty Boop - Full Episode (Public Domain)",url:"https://archive.org/download/betty_boop_minnie_the_moocher/Betty_Boop_Minnie_the_Moocher.mp4",emoji:"🎤"},
+{t:"Superman 1941 - Public Domain Cartoon",url:"https://archive.org/download/superman_1941/Superman_1941.mp4",emoji:"🦸"},
+{t:"Looney Tunes Old - Public Domain",url:"https://archive.org/download/Looney_Tunes_Falling_Hare_1943/Looney_Tunes_Falling_Hare_1943.mp4",emoji:"🐰"},
+{t:"Popeye Meets Ali Baba - Full",url:"https://archive.org/download/popeye_meets_ali_baba/Popeye_Meets_Ali_Baba.mp4",emoji:"⚔️"},
+{t:"Little Nemo - 1911 Public Domain",url:"https://archive.org/download/little_nemo_1911/Little_Nemo_1911.mp4",emoji:"💭"},
+];
+const cats=["Kids","Funny","Action","Adventure","Family"], emojis=["😂","🦸","🐶","🐱","🐭","🦁","🐉","🍕","🚀","🎮","🐢","🦖","👽","🤖","🦄","🐧","🦊","🐻","🐰","🦋"];
+let all=[];
+function build(list,type){for(let i=0;i<550;i++){let b=list[i%list.length];let part=i>=list.length?" Part "+(Math.floor(i/list.length)+1):"";all.push({title:b+part,type:type,cat:cats[i%cats.length],year:1995+(i%30),rating:(7+(i%30)/10).toFixed(1),emoji:emojis[i%emojis.length]});}}
+build(cartoons,"Cartoons"); build(anims,"Animation");
+function setVer(v){VER=v;document.querySelectorAll('.vers button').forEach(b=>b.classList.remove('active'));document.getElementById('v'+v).classList.add('active');render();}
+function setType(t){document.getElementById('type').value=t;render();document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(t=='All')document.getElementById('tAll').classList.add('active');if(t=='Cartoons')document.getElementById('tCart').classList.add('active');if(t=='Animation')document.getElementById('tAnim').classList.add('active');}
+function render(){
+ let q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value,type=document.getElementById('type').value;
+ let list=all;
+ if(VER==2){
+   document.getElementById('count').textContent="VERSION 2: FULL LEGAL EPISODES BELOW - These play fully inside RSG.";
+   document.getElementById('grid').innerHTML=PD.map((m,i)=>`<div class="card" onclick="playPD(${i})"><div class="poster">${m.emoji}</div><div><span class="badge">FULL • PUBLIC DOMAIN</span><h3>${m.t}</h3><p>⭐ 8.5 • Legal Full Video</p><button class="play">▶ PLAY FULL</button></div></div>`).join('')+list.filter(m=>(type=='All'||m.type==type)&&(cat=='All'||m.cat==cat)&&m.title.toLowerCase().includes(q)).slice(0,100).map((m,i)=>`<div class="card" onclick="playTrailer('${m.title.replace(/'/g,"")}')"><div class="poster">${m.emoji}</div><div><span class="badge">${m.type}</span><h3>${m.title}</h3><p>⭐ ${m.rating} • ${m.year} • ${m.cat}</p><button class="play">▶ PLAY TRAILER</button></div></div>`).join('');return;
+ }
+ let f=list.filter(m=>(type=='All'||m.type==type)&&(cat=='All'||m.cat==cat)&&m.title.toLowerCase().includes(q));
+ document.getElementById('count').textContent=(VER==3?"VERSION 3: 4K MODE":"VERSION 1: TRAILERS INSIDE")+" • Showing "+Math.min(f.length,300)+" of 1100";
+ document.getElementById('grid').innerHTML=f.slice(0,300).map(m=>`<div class="card" onclick="playTrailer('${m.title.replace(/'/g,"")}')"><div class="poster">${m.emoji}</div><div><span class="badge">${m.type}</span><h3>${m.title}</h3><p>⭐ ${m.rating} • ${m.year} • ${m.cat}</p><button class="play">▶ PLAY ${VER==3?'IN 4K':'TRAILER'}</button></div></div>`).join('');
+}
+function playPD(i){CUR=PD[i];document.getElementById('ptitle').textContent=CUR.t;document.getElementById('pdesc').textContent="Full legal public domain episode • Plays inside RSG";document.getElementById('vid').style.display='block';document.getElementById('yt').style.display='none';document.getElementById('vid').src=CUR.url;document.getElementById('player').style.display='block';document.getElementById('vid').play();}
+function playTrailer(title){CUR={t:title};document.getElementById('ptitle').textContent=title+" - Trailer";document.getElementById('pdesc').textContent=(VER==3?"4K Mode: Click button below, then choose 2160p / 4K in YouTube settings.":"Trailer Mode: Click button below to watch trailer in HD on YouTube.");document.getElementById('vid').style.display='none';document.getElementById('yt').style.display='block';document.getElementById('yt').src="";document.getElementById('player').style.display='block';}
+function openYT(){if(CUR&&CUR.url){window.open(CUR.url,'_blank');return;}window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(CUR.t+' official trailer 4K'),' _blank');}
+function closePlayer(){document.getElementById('player').style.display='none';document.getElementById('vid').pause();document.getElementById('vid').src="";document.getElementById('yt').src="";}
+render();
+</script></body></html>
